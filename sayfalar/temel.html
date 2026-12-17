@@ -65,8 +65,10 @@
 
             <div class="menu-baslik">SAĞLIK İŞLEMLERİ</div>
 
-            <a href="#">
+            <a href="{{ url_for('ameliyatlar') }}" class="{{ 'aktif' if request.endpoint == 'ameliyatlar' else '' }}">
+
                 <i class="bi bi-heart-pulse"></i> Ameliyatlar
+
             </a>
 
             <a href="#">

@@ -350,3 +350,52 @@
     }
 
 }
+
+
+/* Ortak filtreleme alanı */
+
+.filtre-alani {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filtre-alani .arama-alani {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filtre-alani .form-control {
+    width: 170px;
+}
+
+.filtre-alani .form-select {
+    width: 200px;
+}
+
+.filtre-alani .btn {
+    padding: 11px 15px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* Mobil filtreleme alanı */
+
+@media (max-width: 768px) {
+
+    .filtre-alani {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtre-alani .arama-alani,
+    .filtre-alani .form-control,
+    .filtre-alani .form-select,
+    .filtre-alani .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+}

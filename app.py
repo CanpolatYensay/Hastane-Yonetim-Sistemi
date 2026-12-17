@@ -42,5 +42,10 @@ def randevular():
     return render_template("randevular.html")
 
 
+@app.route("/ameliyatlar")
+def ameliyatlar():
+    return render_template("ameliyatlar.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)

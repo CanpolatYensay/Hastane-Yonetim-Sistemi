@@ -1,0 +1,292 @@
+{% extends "temel.html" %}
+
+{% block baslik %}
+Randevu Yönetimi | Hastane Yönetim Sistemi
+{% endblock %}
+
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/islemler.css') }}">
+{% endblock %}
+
+{% block icerik %}
+
+<!-- Sayfa başlığı -->
+
+<div class="sayfa-baslik">
+
+    <div>
+        <h2>Randevu Yönetimi</h2>
+        <p>Hasta randevularını görüntüleyin ve yönetin.</p>
+    </div>
+
+    <button class="btn btn-primary" id="yeni-randevu">
+        <i class="bi bi-calendar-plus"></i>
+        Yeni Randevu
+    </button>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="ozet-kartlari">
+
+    <div class="ozet-karti">
+        <div class="ozet-simge mavi">
+            <i class="bi bi-calendar"></i>
+        </div>
+
+        <div>
+            <p>Toplam Randevu</p>
+            <h3 id="toplam-randevu">0</h3>
+        </div>
+    </div>
+
+    <div class="ozet-karti">
+        <div class="ozet-simge yesil">
+            <i class="bi bi-calendar-check"></i>
+        </div>
+
+        <div>
+            <p>Bugünkü Randevular</p>
+            <h3 id="bugunku-randevu">0</h3>
+        </div>
+    </div>
+
+    <div class="ozet-karti">
+        <div class="ozet-simge mor">
+            <i class="bi bi-clock"></i>
+        </div>
+
+        <div>
+            <p>Yaklaşan Randevular</p>
+            <h3 id="yaklasan-randevu">0</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- Randevu listesi -->
+
+<div class="islem-karti">
+
+    <div class="islem-kart-baslik">
+        <div>
+            <h5>Randevu Listesi</h5>
+            <p>Sistemde kayıtlı hasta randevuları</p>
+        </div>
+    </div>
+
+    <!-- Filtreleme alanı -->
+
+    <div class="filtre-alani">
+
+        <div class="arama-alani">
+            <i class="bi bi-search"></i>
+
+            <input type="search" id="randevu-arama" placeholder="Hasta veya doktor ara..." aria-label="Randevu ara">
+        </div>
+
+        <input type="date" class="form-control" id="tarih-filtre" aria-label="Randevu tarihine göre filtrele">
+
+        <select class="form-select" id="doktor-filtre" aria-label="Doktora göre filtrele">
+
+            <option value="">Tüm doktorlar</option>
+
+        </select>
+
+        <button type="button" class="btn btn-outline-secondary" id="filtre-temizle">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Temizle
+
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle islem-tablosu">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hasta</th>
+                    <th>Doktor</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody id="randevu-tablosu"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="tablo-alt-bilgi" id="kayit-bilgisi"></div>
+
+</div>
+
+<!-- Randevu ekleme ve düzenleme penceresi -->
+
+<div class="modal fade" id="randevuModal" tabindex="-1" aria-labelledby="modal-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modal-baslik">
+                    Yeni Randevu
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <form id="randevu-formu">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="randevu-id">
+
+                    <div class="mb-3">
+
+                        <label for="randevu-hasta" class="form-label">
+                            Hasta
+                        </label>
+
+                        <select class="form-select" id="randevu-hasta" required>
+
+                            <option value="">Hasta seçiniz</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="randevu-doktor" class="form-label">
+                            Doktor
+                        </label>
+
+                        <select class="form-select" id="randevu-doktor" required>
+
+                            <option value="">Doktor seçiniz</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label for="randevu-tarih" class="form-label">
+                                Randevu Tarihi
+                            </label>
+
+                            <input type="date" class="form-control" id="randevu-tarih" required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label for="randevu-saat" class="form-label">
+                                Randevu Saati
+                            </label>
+
+                            <input type="time" class="form-control" id="randevu-saat" required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="alert alert-danger d-none" id="form-hatasi" role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="kaydet-dugmesi">
+
+                        <i class="bi bi-check-lg"></i>
+                        Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Randevu silme penceresi -->
+
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="sil-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="sil-baslik">
+                    Randevuyu Sil
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="sil-mesaji"></p>
+
+                <p class="text-danger">
+                    Bu işlem mevcut randevu kaydını kaldıracaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+
+                <button type="button" class="btn btn-danger" id="sil-onay">
+
+                    <i class="bi bi-trash"></i>
+                    Randevuyu Sil
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="{{ url_for('static', filename='js/randevular.js') }}"></script>
+
+{% endblock %}
