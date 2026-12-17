@@ -569,4 +569,4 @@ document.getElementById("sil-onay")
 
 hastaSecenekleriOlustur();
 testSecenekleriOlustur();
-testleriListele();
+testleriListele();  
