@@ -1,0 +1,259 @@
+:root {
+    --lacivert: #0f172a;
+    --mavi: #2563eb;
+    --turkuaz: #0d9488;
+    --arka-plan: #f1f5f9;
+    --beyaz: #ffffff;
+    --metin: #334155;
+    --gri: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--arka-plan);
+    color: var(--metin);
+}
+
+/* Sol menü */
+
+.yan-menu {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--lacivert);
+    color: var(--beyaz);
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+/* Hastane logosu */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 28px 22px;
+    border-bottom: 1px solid #334155;
+}
+
+.logo i {
+    font-size: 35px;
+    color: #60a5fa;
+}
+
+.logo h4 {
+    font-size: 22px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.logo span {
+    font-size: 13px;
+    color: var(--gri);
+}
+
+/* Menü bağlantıları */
+
+.menu-baslik {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--gri);
+    padding: 22px 20px 10px;
+}
+
+.menu-baglantilari {
+    padding: 0 12px 20px;
+}
+
+.menu-baglantilari a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 15px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu-baglantilari a i {
+    font-size: 18px;
+}
+
+.menu-baglantilari a:hover {
+    background-color: #1e293b;
+    color: var(--beyaz);
+}
+
+.menu-baglantilari a.aktif {
+    background-color: var(--mavi);
+    color: var(--beyaz);
+}
+
+.menu-baglantilari a.cikis {
+    margin-top: 20px;
+    color: #fca5a5;
+}
+
+.menu-baglantilari a.cikis:hover {
+    background-color: #7f1d1d;
+}
+
+/* Ana içerik alanı */
+
+.ana-alan {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+}
+
+/* Üst menü */
+
+.ust-menu {
+    height: 75px;
+    background-color: var(--beyaz);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ust-menu-sol {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ust-menu-sol span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#menu-dugmesi {
+    border: none;
+    background: transparent;
+    color: var(--lacivert);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* Kullanıcı profili */
+
+.kullanici-alani {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bildirim {
+    font-size: 21px;
+    margin-right: 10px;
+}
+
+.profil-simgesi {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #dbeafe;
+    color: var(--mavi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.kullanici-alani strong {
+    display: block;
+    font-size: 14px;
+}
+
+.kullanici-alani small {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Sayfa içeriği */
+
+.icerik {
+    padding: 30px;
+    flex: 1;
+}
+
+/* Alt bilgi */
+
+.alt-bilgi {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Menü gizleme */
+
+body.menu-kapali .yan-menu {
+    transform: translateX(-260px);
+}
+
+body.menu-kapali .ana-alan {
+    margin-left: 0;
+}
+
+/* Kaydırma çubuğu */
+
+.yan-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.yan-menu::-webkit-scrollbar-thumb {
+    background-color: #475569;
+    border-radius: 10px;
+}
+
+/* Mobil cihaz uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .yan-menu {
+        transform: translateX(-260px);
+    }
+
+    .ana-alan {
+        margin-left: 0;
+    }
+
+    body.menu-acik .yan-menu {
+        transform: translateX(0);
+    }
+
+    .ust-menu {
+        padding: 0 15px;
+    }
+
+    .ust-menu-sol span {
+        display: none;
+    }
+
+    .icerik {
+        padding: 15px;
+    }
+}

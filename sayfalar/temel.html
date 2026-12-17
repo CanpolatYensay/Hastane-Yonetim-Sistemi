@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block baslik %}Hastane Yönetim Sistemi{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="yan-menu">
+
+        <div class="logo">
+            <i class="bi bi-hospital"></i>
+            <div>
+                <h4>Hastane</h4>
+                <span>Yönetim Sistemi</span>
+            </div>
+        </div>
+
+        <div class="menu-baslik">GENEL YÖNETİM</div>
+
+        <nav class="menu-baglantilari">
+
+            <a href="/panel" class="aktif">
+                <i class="bi bi-grid"></i> Ana Sayfa
+            </a>
+
+            <a href="#">
+                <i class="bi bi-people"></i> Hasta İşlemleri
+            </a>
+
+            <a href="#">
+                <i class="bi bi-person-badge"></i> Doktor İşlemleri
+            </a>
+
+            <a href="#">
+                <i class="bi bi-calendar-check"></i> Randevular
+            </a>
+
+            <a href="#">
+                <i class="bi bi-building"></i> Klinikler
+            </a>
+
+            <a href="#">
+                <i class="bi bi-award"></i> Uzmanlıklar
+            </a>
+
+            <div class="menu-baslik">SAĞLIK İŞLEMLERİ</div>
+
+            <a href="#">
+                <i class="bi bi-heart-pulse"></i> Ameliyatlar
+            </a>
+
+            <a href="#">
+                <i class="bi bi-capsule"></i> İlaçlar
+            </a>
+
+            <a href="#">
+                <i class="bi bi-file-medical"></i> Reçeteler
+            </a>
+
+            <a href="#">
+                <i class="bi bi-door-open"></i> Yatak Yönetimi
+            </a>
+
+            <a href="#">
+                <i class="bi bi-clipboard2-pulse"></i> Laboratuvar
+            </a>
+
+            <div class="menu-baslik">İDARİ İŞLEMLER</div>
+
+            <a href="#">
+                <i class="bi bi-receipt"></i> Faturalar
+            </a>
+
+            <a href="#">
+                <i class="bi bi-shield-check"></i> Sigortalar
+            </a>
+
+            <a href="#">
+                <i class="bi bi-person-gear"></i> Kullanıcılar
+            </a>
+
+            <a href="/" class="cikis">
+                <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="ana-alan">
+
+        <header class="ust-menu">
+
+            <div class="ust-menu-sol">
+                <button id="menu-dugmesi" type="button" aria-label="Menüyü aç veya kapat">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <span>Hastane Bilgi Yönetim Sistemi</span>
+            </div>
+
+            <div class="kullanici-alani">
+
+                <i class="bi bi-bell bildirim"></i>
+
+                <div class="profil-simgesi">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <strong>Yönetici</strong>
+                    <small>Sistem Yöneticisi</small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="icerik">
+
+            {% block icerik %}
+
+            {% endblock %}
+
+        </section>
+
+        <footer class="alt-bilgi">
+            Hastane Yönetim Sistemi © 2026
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

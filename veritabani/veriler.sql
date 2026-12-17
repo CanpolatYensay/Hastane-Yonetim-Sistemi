@@ -34,7 +34,7 @@ VALUES
 (N'Parol', 100),
 (N'Majezik', 75),
 (N'Augmentin', 50),
-(N'Arveles', 40),
+(N'Arveles', 25),
 (N'Vitamin D', 80);
 
 

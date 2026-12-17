@@ -1,0 +1,258 @@
+:root {
+    --lacivert: #0f172a;
+    --mavi: #2563eb;
+    --beyaz: #ffffff;
+    --gri: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--beyaz);
+}
+
+/* Ana ekran düzeni */
+
+.giris-kapsayici {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sol tanıtım alanı */
+
+.tanitim-alani {
+    width: 50%;
+    background:
+        linear-gradient(135deg,
+            rgba(15, 23, 42, 0.95),
+            rgba(30, 64, 175, 0.65)),
+        url("../gorseller/hastane.jpg");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    color: var(--beyaz);
+}
+
+.tanitim-icerik {
+    max-width: 500px;
+}
+
+.hastane-logo {
+    font-size: 65px;
+    color: #93c5fd;
+    margin-bottom: 30px;
+}
+
+.tanitim-icerik h1 {
+    font-size: 45px;
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+.tanitim-icerik p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #cbd5e1;
+}
+
+/* Sistem özellikleri */
+
+.sistem-ozellikleri {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sistem-ozellikleri div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    font-size: 16px;
+}
+
+.sistem-ozellikleri i {
+    font-size: 24px;
+    color: #93c5fd;
+}
+
+/* Sağ giriş alanı */
+
+.giris-alani {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.giris-kutusu {
+    width: 100%;
+    max-width: 420px;
+}
+
+.giris-logo {
+    width: 65px;
+    height: 65px;
+    background-color: #eff6ff;
+    color: var(--mavi);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.giris-kutusu h2 {
+    color: var(--lacivert);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.aciklama {
+    color: var(--gri);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Form alanları */
+
+.form-grubu {
+    margin-bottom: 25px;
+}
+
+.form-grubu label {
+    display: block;
+    color: var(--lacivert);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.girdi-alani {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+.girdi-alani:focus-within {
+    border-color: var(--mavi);
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.girdi-alani i {
+    color: #94a3b8;
+    font-size: 18px;
+}
+
+.girdi-alani input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: var(--lacivert);
+}
+
+.girdi-alani input::placeholder {
+    color: #94a3b8;
+}
+
+#sifre-goster {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Giriş butonu */
+
+.giris-dugmesi {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--mavi);
+    color: var(--beyaz);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: 0.2s;
+}
+
+.giris-dugmesi:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Alt bilgiler */
+
+.guvenlik-bilgisi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--gri);
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 35px;
+    padding-top: 25px;
+}
+
+/* Mobil cihaz uyumluluğu */
+
+@media (max-width: 768px) {
+
+    .giris-kapsayici {
+        flex-direction: column;
+    }
+
+    .tanitim-alani {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+    .tanitim-icerik h1 {
+        font-size: 30px;
+    }
+
+    .hastane-logo {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .sistem-ozellikleri {
+        display: none;
+    }
+
+    .giris-alani {
+        width: 100%;
+        padding: 40px 25px;
+    }
+}
