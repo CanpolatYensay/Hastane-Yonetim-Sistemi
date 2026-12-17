@@ -1,0 +1,261 @@
+{% extends "temel.html" %}
+
+{% block baslik %}
+Hasta İşlemleri | Hastane Yönetim Sistemi
+{% endblock %}
+
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/islemler.css') }}">
+{% endblock %}
+
+{% block icerik %}
+
+<!-- Sayfa başlığı -->
+
+<div class="sayfa-baslik">
+
+    <div>
+        <h2>Hasta İşlemleri</h2>
+        <p>Hasta kayıtlarını görüntüleyin ve yönetin.</p>
+    </div>
+
+    <button class="btn btn-primary" id="yeni-hasta">
+        <i class="bi bi-person-plus"></i>
+        Yeni Hasta Ekle
+    </button>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="ozet-kartlari">
+
+    <div class="ozet-karti">
+        <div class="ozet-simge mavi">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+            <p>Toplam Hasta</p>
+            <h3 id="toplam-hasta">0</h3>
+        </div>
+    </div>
+
+    <div class="ozet-karti">
+        <div class="ozet-simge yesil">
+            <i class="bi bi-telephone"></i>
+        </div>
+
+        <div>
+            <p>Telefon Bilgisi Olan</p>
+            <h3 id="telefonlu-hasta">0</h3>
+        </div>
+    </div>
+
+    <div class="ozet-karti">
+        <div class="ozet-simge mor">
+            <i class="bi bi-search"></i>
+        </div>
+
+        <div>
+            <p>Listelenen Hasta</p>
+            <h3 id="listelenen-hasta">0</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- Hasta listesi -->
+
+<div class="islem-karti">
+
+    <div class="islem-kart-baslik">
+        <div>
+            <h5>Hasta Listesi</h5>
+            <p>Sistemde kayıtlı hastalar</p>
+        </div>
+
+        <div class="arama-alani">
+            <i class="bi bi-search"></i>
+
+            <input type="search" id="hasta-arama" placeholder="Ad, soyad veya TC ile ara..." aria-label="Hasta ara">
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle islem-tablosu">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ad Soyad</th>
+                    <th>TC Kimlik No</th>
+                    <th>Doğum Tarihi</th>
+                    <th>Telefon</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody id="hasta-tablosu">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="tablo-alt-bilgi" id="kayit-bilgisi"></div>
+
+</div>
+
+<!-- Hasta ekleme ve düzenleme penceresi -->
+
+<div class="modal fade" id="hastaModal" tabindex="-1" aria-labelledby="modal-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal-baslik">
+                    Yeni Hasta Ekle
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+            </div>
+
+            <form id="hasta-formu">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="hasta-id">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label for="hasta-ad" class="form-label">
+                                Ad
+                            </label>
+
+                            <input type="text" class="form-control" id="hasta-ad" maxlength="50" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="hasta-soyad" class="form-label">
+                                Soyad
+                            </label>
+
+                            <input type="text" class="form-control" id="hasta-soyad" maxlength="50" required>
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hasta-tc" class="form-label">
+                            TC Kimlik Numarası
+                        </label>
+
+                        <input type="text" class="form-control" id="hasta-tc" inputmode="numeric" maxlength="11"
+                            pattern="[0-9]{11}" placeholder="11 haneli örnek numara" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hasta-dogum" class="form-label">
+                            Doğum Tarihi
+                        </label>
+
+                        <input type="date" class="form-control" id="hasta-dogum" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hasta-telefon" class="form-label">
+                            Telefon Numarası
+                        </label>
+
+                        <input type="tel" class="form-control" id="hasta-telefon" maxlength="15"
+                            placeholder="05XX XXX XX XX">
+                    </div>
+
+                    <div class="alert alert-danger d-none" id="form-hatasi" role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="kaydet-dugmesi">
+                        <i class="bi bi-check-lg"></i>
+                        Kaydet
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Hasta silme onay penceresi -->
+
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="sil-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="sil-baslik">
+                    Hasta Kaydını Sil
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="sil-mesaji"></p>
+
+                <p class="text-danger">
+                    Bu işlem mevcut listedeki kaydı kaldıracaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+
+                <button class="btn btn-danger" id="sil-onay">
+                    <i class="bi bi-trash"></i>
+                    Hastayı Sil
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="{{ url_for('static', filename='js/hastalar.js') }}"></script>
+
+{% endblock %}

@@ -17,5 +17,10 @@ def panel():
     return render_template("panel.html")
 
 
+@app.route("/hastalar")
+def hastalar():
+    return render_template("hastalar.html")
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True) 

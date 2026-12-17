@@ -1,0 +1,318 @@
+/* Sayfa başlığı */
+
+.sayfa-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.sayfa-baslik h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.sayfa-baslik p {
+    color: #64748b;
+    margin: 0;
+}
+
+.sayfa-baslik .btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* Özet kartları */
+
+.ozet-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.ozet-karti {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+    transition: 0.2s;
+}
+
+.ozet-karti:hover {
+    transform: translateY(-3px);
+}
+
+.ozet-karti p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.ozet-karti h3 {
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ozet-simge {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.mavi {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.yesil {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+.mor {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+/* Ortak işlem kartı */
+
+.islem-karti {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+}
+
+.islem-kart-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.islem-kart-baslik h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.islem-kart-baslik p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Arama alanı */
+
+.arama-alani {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 15px;
+    width: 300px;
+}
+
+.arama-alani i {
+    color: #94a3b8;
+}
+
+.arama-alani input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+    color: #334155;
+}
+
+.arama-alani:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* Tablo tasarımı */
+
+.islem-tablosu {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.islem-tablosu thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.islem-tablosu tbody td {
+    color: #334155;
+    padding: 17px 15px;
+    white-space: nowrap;
+}
+
+.islem-tablosu tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* İşlem butonları */
+
+.islem-butonlari {
+    display: flex;
+    gap: 8px;
+}
+
+.islem-butonlari button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.goruntule {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+.duzenle {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.sil {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.goruntule:hover {
+    background-color: #0d9488;
+    color: white;
+}
+
+.duzenle:hover {
+    background-color: #2563eb;
+    color: white;
+}
+
+.sil:hover {
+    background-color: #dc2626;
+    color: white;
+}
+
+/* Tablo alt bilgisi */
+
+.tablo-alt-bilgi {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Açılır işlem pencereleri */
+
+.modal-content {
+    border: none;
+    border-radius: 16px;
+}
+
+.modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-title {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-footer {
+    padding: 18px 25px;
+}
+
+.form-label {
+    font-size: 14px;
+    color: #334155;
+    font-weight: 500;
+}
+
+.form-control {
+    padding: 11px 13px;
+    border-radius: 8px;
+    border-color: #cbd5e1;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* Mobil cihaz uyumluluğu */
+
+@media (max-width: 992px) {
+
+    .ozet-kartlari {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .islem-kart-baslik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .arama-alani {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .sayfa-baslik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ozet-kartlari {
+        grid-template-columns: 1fr;
+    }
+
+    .islem-karti {
+        padding: 15px;
+    }
+
+    .sayfa-baslik .btn {
+        width: 100%;
+    }
+
+}

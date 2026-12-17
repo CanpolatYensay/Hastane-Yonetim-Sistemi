@@ -1,0 +1,294 @@
+/* Sayfa başlığı */
+
+.panel-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.panel-baslik h2 {
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.panel-baslik p {
+    color: #64748b;
+    margin: 0;
+}
+
+.tarih-kutusu {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 12px 18px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* İstatistik kartları */
+
+.istatistikler {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.istatistik-karti {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+    transition: 0.2s;
+}
+
+.istatistik-karti:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.istatistik-karti p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.istatistik-karti h2 {
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.istatistik-karti small {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.kart-simgesi {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.mavi {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.yesil {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+.turuncu {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.mor {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+/* Ortak panel kartları */
+
+.panel-karti {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+}
+
+.panel-karti h5 {
+    font-size: 18px;
+    color: #0f172a;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.kart-aciklama {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+/* Grafik alanı */
+
+.grafik-alani {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.grafik-kapsayici {
+    height: 260px;
+    position: relative;
+}
+
+/* Klinik yoğunluğu */
+
+.klinik-satiri {
+    margin-bottom: 25px;
+}
+
+.klinik-bilgi {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.klinik-bilgi strong {
+    color: #0d9488;
+}
+
+.ilerleme-cubugu {
+    height: 9px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ilerleme-cubugu div {
+    height: 100%;
+    background-color: #0d9488;
+    border-radius: 20px;
+}
+
+/* Randevu tablosu */
+
+.randevu-karti {
+    margin-bottom: 25px;
+}
+
+.kart-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.table {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 16px 15px;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* Hızlı işlemler */
+
+.hizli-islemler {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.hizli-islemler button {
+    border: 1px solid #dbeafe;
+    background-color: #eff6ff;
+    color: #2563eb;
+    padding: 22px 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.hizli-islemler button i {
+    font-size: 28px;
+}
+
+.hizli-islemler button:not(:disabled):hover {
+    background-color: #2563eb;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.hizli-islemler button:disabled {
+    cursor: not-allowed;
+}
+
+/* Ekran boyutu uyumluluğu */
+
+@media (max-width: 1400px) {
+
+    .istatistikler {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 992px) {
+
+    .grafik-alani {
+        grid-template-columns: 1fr;
+    }
+
+    .hizli-islemler {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .panel-baslik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .istatistikler {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-karti {
+        padding: 18px;
+    }
+
+    .grafik-kapsayici {
+        height: 220px;
+    }
+
+}

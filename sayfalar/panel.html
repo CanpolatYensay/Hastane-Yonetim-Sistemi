@@ -4,12 +4,323 @@
 Yönetim Paneli | Hastane Yönetim Sistemi
 {% endblock %}
 
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/panel.css') }}">
+{% endblock %}
+
 {% block icerik %}
 
-<h2>Yönetim Paneli</h2>
+<!-- Sayfa başlığı -->
 
-<p class="text-muted">
-    Hastane Yönetim Sistemine hoş geldiniz.
-</p>
+<div class="panel-baslik">
+
+    <div>
+        <h2>Yönetim Paneli</h2>
+        <p>Hastanenizin genel durumunu takip edin.</p>
+    </div>
+
+    <div class="tarih-kutusu">
+        <i class="bi bi-calendar3"></i>
+        <span id="bugunun-tarihi"></span>
+    </div>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="istatistikler">
+
+    <div class="istatistik-karti">
+        <div>
+            <p>Toplam Hasta</p>
+            <h2>1.248</h2>
+            <small>Kayıtlı hasta sayısı</small>
+        </div>
+        <div class="kart-simgesi mavi">
+            <i class="bi bi-people"></i>
+        </div>
+    </div>
+
+    <div class="istatistik-karti">
+        <div>
+            <p>Aktif Doktor</p>
+            <h2>48</h2>
+            <small>Görev yapan doktorlar</small>
+        </div>
+        <div class="kart-simgesi yesil">
+            <i class="bi bi-person-badge"></i>
+        </div>
+    </div>
+
+    <div class="istatistik-karti">
+        <div>
+            <p>Bugünkü Randevu</p>
+            <h2>86</h2>
+            <small>Planlanan randevular</small>
+        </div>
+        <div class="kart-simgesi turuncu">
+            <i class="bi bi-calendar-check"></i>
+        </div>
+    </div>
+
+    <div class="istatistik-karti">
+        <div>
+            <p>Boş Yatak</p>
+            <h2>32</h2>
+            <small>Kullanılabilir yataklar</small>
+        </div>
+        <div class="kart-simgesi mor">
+            <i class="bi bi-door-open"></i>
+        </div>
+    </div>
+
+</div>
+
+<!-- Grafikler -->
+
+<div class="grafik-alani">
+
+    <div class="panel-karti">
+
+        <h5>Haftalık Randevu Sayıları</h5>
+        <p class="kart-aciklama">
+            Haftalık randevu dağılımı
+        </p>
+
+        <div class="grafik-kapsayici">
+            <canvas id="randevu-grafigi"></canvas>
+        </div>
+
+    </div>
+
+    <div class="panel-karti">
+
+        <h5>Klinik Yoğunluğu</h5>
+        <p class="kart-aciklama">
+            Kliniklerin mevcut yoğunluk oranları
+        </p>
+
+        <div class="klinik-satiri">
+            <div class="klinik-bilgi">
+                <span>Kardiyoloji</span>
+                <strong>%85</strong>
+            </div>
+            <div class="ilerleme-cubugu">
+                <div style="width: 85%"></div>
+            </div>
+        </div>
+
+        <div class="klinik-satiri">
+            <div class="klinik-bilgi">
+                <span>Dahiliye</span>
+                <strong>%72</strong>
+            </div>
+            <div class="ilerleme-cubugu">
+                <div style="width: 72%"></div>
+            </div>
+        </div>
+
+        <div class="klinik-satiri">
+            <div class="klinik-bilgi">
+                <span>Nöroloji</span>
+                <strong>%60</strong>
+            </div>
+            <div class="ilerleme-cubugu">
+                <div style="width: 60%"></div>
+            </div>
+        </div>
+
+        <div class="klinik-satiri">
+            <div class="klinik-bilgi">
+                <span>Ortopedi</span>
+                <strong>%48</strong>
+            </div>
+            <div class="ilerleme-cubugu">
+                <div style="width: 48%"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Son randevular -->
+
+<div class="panel-karti randevu-karti">
+
+    <div class="kart-baslik">
+        <div>
+            <h5>Son Randevular</h5>
+            <p class="kart-aciklama">
+                Sisteme eklenen son randevular
+            </p>
+        </div>
+
+        <button class="btn btn-outline-primary btn-sm" type="button" disabled>
+            Tümünü Gör
+        </button>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Hasta Adı Soyadı</th>
+                    <th>Doktor</th>
+                    <th>Klinik</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Ahmet Yılmaz</td>
+                    <td>Dr. Ali Kaya</td>
+                    <td>Kardiyoloji</td>
+                    <td>17.12.2026</td>
+                    <td>09:00</td>
+                </tr>
+
+                <tr>
+                    <td>Ayşe Demir</td>
+                    <td>Dr. Elif Çelik</td>
+                    <td>Dahiliye</td>
+                    <td>17.12.2026</td>
+                    <td>10:30</td>
+                </tr>
+
+                <tr>
+                    <td>Mehmet Şahin</td>
+                    <td>Dr. Murat Akın</td>
+                    <td>Nöroloji</td>
+                    <td>17.12.2026</td>
+                    <td>11:00</td>
+                </tr>
+
+                <tr>
+                    <td>Zeynep Aydın</td>
+                    <td>Dr. Selin Yıldız</td>
+                    <td>Ortopedi</td>
+                    <td>17.12.2026</td>
+                    <td>13:30</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Hızlı işlemler -->
+
+<div class="panel-karti">
+
+    <h5>Hızlı İşlemler</h5>
+
+    <p class="kart-aciklama">
+        Sık kullanılan işlemlere kolayca ulaşın.
+    </p>
+
+    <div class="hizli-islemler">
+
+        <button type="button" onclick="window.location.href='/hastalar'">
+            <i class="bi bi-person-plus"></i>
+            Yeni Hasta
+        </button>
+
+        <button type="button" disabled>
+            <i class="bi bi-calendar-plus"></i>
+            Yeni Randevu
+        </button>
+
+        <button type="button" disabled>
+            <i class="bi bi-file-medical"></i>
+            Yeni Reçete
+        </button>
+
+        <button type="button" disabled>
+            <i class="bi bi-receipt"></i>
+            Yeni Fatura
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script>
+
+    document.getElementById("bugunun-tarihi").textContent =
+        new Date().toLocaleDateString("tr-TR");
+
+    const grafik = document.getElementById("randevu-grafigi");
+
+    new Chart(grafik, {
+
+        type: "bar",
+
+        data: {
+
+            labels: [
+                "Pazartesi",
+                "Salı",
+                "Çarşamba",
+                "Perşembe",
+                "Cuma",
+                "Cumartesi",
+                "Pazar"
+            ],
+
+            datasets: [{
+                label: "Randevu Sayısı",
+                data: [65, 85, 76, 105, 92, 42, 30],
+                backgroundColor: "#2563eb",
+                borderRadius: 6,
+                maxBarThickness: 35
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+
+                y: {
+                    beginAtZero: true
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
 
 {% endblock %}
