@@ -89,16 +89,16 @@
 
             <div class="menu-baslik">İDARİ İŞLEMLER</div>
 
-            <a href="#">
+            <a href="{{ url_for('faturalar') }}" class="{{ 'aktif' if request.endpoint == 'faturalar' else '' }}">
                 <i class="bi bi-receipt"></i> Faturalar
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('sigortalar') }}" class="{{ 'aktif' if request.endpoint == 'sigortalar' else '' }}">
                 <i class="bi bi-shield-check"></i> Sigortalar
             </a>
 
-            <a href="#">
-                <i class="bi bi-person-gear"></i> Kullanıcılar
+            <a href="{{ url_for('kullanicilar') }}" class="{{ 'aktif' if request.endpoint == 'kullanicilar' else '' }}">
+                <i class="bi bi-people"></i> Kullanıcılar
             </a>
 
             <a href="{{ url_for('giris') }}" class="cikis">

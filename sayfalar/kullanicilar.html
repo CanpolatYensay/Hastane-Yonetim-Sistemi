@@ -1,0 +1,334 @@
+{% extends "temel.html" %}
+
+{% block baslik %}
+Kullanıcı Yönetimi | Hastane Yönetim Sistemi
+{% endblock %}
+
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/islemler.css') }}">
+{% endblock %}
+
+{% block icerik %}
+
+<!-- Sayfa başlığı -->
+
+<div class="sayfa-baslik">
+
+    <div>
+        <h2>Kullanıcı Yönetimi</h2>
+        <p>Sistem kullanıcılarını ve rollerini yönetin.</p>
+    </div>
+
+    <button class="btn btn-primary" id="yeni-kullanici">
+        <i class="bi bi-plus-lg"></i>
+        Yeni Kullanıcı
+    </button>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="ozet-kartlari dort-kart">
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mavi">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+            <p>Toplam Kullanıcı</p>
+            <h3 id="toplam-kullanici">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mor">
+            <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div>
+            <p>Yönetici</p>
+            <h3 id="toplam-yonetici">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge yesil">
+            <i class="bi bi-person-badge"></i>
+        </div>
+
+        <div>
+            <p>Doktor</p>
+            <h3 id="toplam-doktor">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge turuncu">
+            <i class="bi bi-clipboard"></i>
+        </div>
+
+        <div>
+            <p>Sekreter</p>
+            <h3 id="toplam-sekreter">0</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Kullanıcı listesi -->
+
+<div class="islem-karti">
+
+    <div class="islem-kart-baslik">
+
+        <div>
+            <h5>Kullanıcı Listesi</h5>
+            <p>Sistemde kayıtlı kullanıcı hesapları</p>
+        </div>
+
+    </div>
+
+    <!-- Arama ve filtreleme -->
+
+    <div class="filtre-alani">
+
+        <div class="arama-alani">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search" id="kullanici-arama" placeholder="Kullanıcı adı ara..." aria-label="Kullanıcı ara">
+
+        </div>
+
+        <select class="form-select" id="rol-filtre" aria-label="Rol filtresi">
+
+            <option value="">Tüm roller</option>
+            <option value="Yonetici">Yönetici</option>
+            <option value="Doktor">Doktor</option>
+            <option value="Sekreter">Sekreter</option>
+
+        </select>
+
+        <button type="button" class="btn btn-outline-secondary" id="filtre-temizle">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Temizle
+
+        </button>
+
+    </div>
+
+    <!-- Kullanıcı tablosu -->
+
+    <div class="table-responsive">
+
+        <table class="table align-middle islem-tablosu">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Kullanıcı Adı</th>
+                    <th>Rol</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody id="kullanici-tablosu"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="tablo-alt-bilgi" id="kayit-bilgisi"></div>
+
+</div>
+
+<!-- Kullanıcı ekleme ve düzenleme penceresi -->
+
+<div class="modal fade" id="kullaniciModal" tabindex="-1" aria-labelledby="modal-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modal-baslik">
+                    Yeni Kullanıcı
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <form id="kullanici-formu">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="kullanici-id">
+
+                    <div class="mb-3">
+
+                        <label for="kullanici-adi" class="form-label">
+                            Kullanıcı Adı
+                        </label>
+
+                        <input type="text" class="form-control" id="kullanici-adi" maxlength="50"
+                            placeholder="Kullanıcı adını giriniz" required>
+
+                    </div>
+
+                    <!-- Şifre alanları -->
+
+                    <div id="sifre-alanlari">
+
+                        <div class="mb-3">
+
+                            <label for="kullanici-sifre" class="form-label">
+                                Şifre
+                            </label>
+
+                            <input type="password" class="form-control" id="kullanici-sifre" minlength="8"
+                                maxlength="128" autocomplete="new-password" placeholder="Şifre giriniz">
+
+                            <small class="text-muted" id="sifre-aciklama">
+                                En az 8 karakter olmalıdır.
+                            </small>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="sifre-tekrar" class="form-label">
+                                Şifre Tekrarı
+                            </label>
+
+                            <input type="password" class="form-control" id="sifre-tekrar" minlength="8" maxlength="128"
+                                autocomplete="new-password" placeholder="Şifreyi tekrar giriniz">
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="kullanici-rol" class="form-label">
+                            Kullanıcı Rolü
+                        </label>
+
+                        <select class="form-select" id="kullanici-rol" required>
+
+                            <option value="Yonetici">
+                                Yönetici
+                            </option>
+
+                            <option value="Doktor">
+                                Doktor
+                            </option>
+
+                            <option value="Sekreter">
+                                Sekreter
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="rol-bilgi" id="rol-aciklama">
+                    </div>
+
+                    <div class="alert alert-danger d-none mt-3" id="form-hatasi" role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="kaydet-dugmesi">
+
+                        <i class="bi bi-check-lg"></i>
+                        Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Kullanıcı silme penceresi -->
+
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="sil-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="sil-baslik">
+                    Kullanıcıyı Sil
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="sil-mesaji"></p>
+
+                <p class="text-danger">
+                    Bu işlem kullanıcı hesabını kaldıracaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+
+                <button type="button" class="btn btn-danger" id="sil-onay">
+
+                    <i class="bi bi-trash"></i>
+                    Kullanıcıyı Sil
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="{{ url_for('static', filename='js/kullanicilar.js') }}"></script>
+
+{% endblock %}

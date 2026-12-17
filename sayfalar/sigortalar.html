@@ -1,0 +1,322 @@
+{% extends "temel.html" %}
+
+{% block baslik %}
+Sigorta Yönetimi | Hastane Yönetim Sistemi
+{% endblock %}
+
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/islemler.css') }}">
+{% endblock %}
+
+{% block icerik %}
+
+<!-- Sayfa başlığı -->
+
+<div class="sayfa-baslik">
+
+    <div>
+        <h2>Sigorta Yönetimi</h2>
+        <p>Hasta sigortalarını ve kapsama oranlarını yönetin.</p>
+    </div>
+
+    <button class="btn btn-primary" id="yeni-sigorta">
+        <i class="bi bi-plus-lg"></i>
+        Yeni Sigorta
+    </button>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="ozet-kartlari">
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mavi">
+            <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div>
+            <p>Toplam Sigorta</p>
+            <h3 id="toplam-sigorta">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge yesil">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+            <p>Sigortalı Hasta</p>
+            <h3 id="sigortali-hasta">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mor">
+            <i class="bi bi-percent"></i>
+        </div>
+
+        <div>
+            <p>Ortalama Kapsama</p>
+            <h3 id="ortalama-kapsama">%0</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Sigorta listesi -->
+
+<div class="islem-karti">
+
+    <div class="islem-kart-baslik">
+
+        <div>
+            <h5>Sigorta Listesi</h5>
+            <p>Sistemde kayıtlı hasta sigortaları</p>
+        </div>
+
+    </div>
+
+    <!-- Arama ve filtreleme -->
+
+    <div class="filtre-alani">
+
+        <div class="arama-alani">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search" id="sigorta-arama" placeholder="Hasta veya sigorta şirketi ara..."
+                aria-label="Sigorta ara">
+
+        </div>
+
+        <select class="form-select" id="sirket-filtre" aria-label="Sigorta şirketi filtresi">
+
+            <option value="">Tüm sigorta şirketleri</option>
+
+        </select>
+
+        <button type="button" class="btn btn-outline-secondary" id="filtre-temizle">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Temizle
+
+        </button>
+
+    </div>
+
+    <!-- Sigorta tablosu -->
+
+    <div class="table-responsive">
+
+        <table class="table align-middle islem-tablosu">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hasta</th>
+                    <th>Sigorta Şirketi</th>
+                    <th>Kapsama Oranı</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody id="sigorta-tablosu"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="tablo-alt-bilgi" id="kayit-bilgisi"></div>
+
+</div>
+
+<!-- Sigorta ekleme ve düzenleme penceresi -->
+
+<div class="modal fade" id="sigortaModal" tabindex="-1" aria-labelledby="modal-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modal-baslik">
+                    Yeni Sigorta
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <form id="sigorta-formu">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="sigorta-id">
+
+                    <div class="mb-3">
+
+                        <label for="sigorta-hasta" class="form-label">
+                            Hasta
+                        </label>
+
+                        <select class="form-select" id="sigorta-hasta" required>
+
+                            <option value="">
+                                Hasta seçiniz
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="sigorta-sirket" class="form-label">
+                            Sigorta Şirketi
+                        </label>
+
+                        <input type="text" class="form-control" id="sigorta-sirket"
+                            placeholder="Sigorta şirketini giriniz" maxlength="100" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="sigorta-kapsama" class="form-label">
+                            Kapsama Oranı
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="number" class="form-control" id="sigorta-kapsama" placeholder="0 - 100" min="0"
+                                max="100" step="1" required>
+
+                            <span class="input-group-text">
+                                %
+                            </span>
+
+                        </div>
+
+                        <small class="text-muted">
+                            Kapsama oranı 0 ile 100 arasında olmalıdır.
+                        </small>
+
+                    </div>
+
+                    <!-- Kapsama ön izlemesi -->
+
+                    <div class="sigorta-onizleme">
+
+                        <div class="sigorta-onizleme-baslik">
+
+                            <span>Kapsama Oranı</span>
+
+                            <strong id="kapsama-degeri">
+                                %0
+                            </strong>
+
+                        </div>
+
+                        <div class="sigorta-cubugu">
+
+                            <div id="kapsama-ilerleme"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="alert alert-danger d-none mt-3" id="form-hatasi" role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="kaydet-dugmesi">
+
+                        <i class="bi bi-check-lg"></i>
+                        Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Sigorta silme penceresi -->
+
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="sil-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="sil-baslik">
+                    Sigortayı Sil
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="sil-mesaji"></p>
+
+                <p class="text-danger">
+                    Bu işlem sigorta kaydını kaldıracaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+
+                <button type="button" class="btn btn-danger" id="sil-onay">
+
+                    <i class="bi bi-trash"></i>
+                    Sigortayı Sil
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="{{ url_for('static', filename='js/sigortalar.js') }}"></script>
+
+{% endblock %}

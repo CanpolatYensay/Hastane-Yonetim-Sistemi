@@ -634,3 +634,214 @@
     }
 
 }
+
+/* Fatura ödeme durumu etiketleri */
+
+.fatura-durum {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fatura-durum.odendi {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+.fatura-durum.odenmedi {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Tahsilat oranı */
+
+#tahsilat-orani {
+    color: #0d9488;
+}
+
+#tahsilat-ilerleme {
+    width: 0;
+    height: 100%;
+    background-color: #0d9488;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Fatura tutarı alanı */
+
+#fatura-formu .input-group-text {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-weight: 600;
+}
+
+#fatura-formu input[readonly] {
+    background-color: #f1f5f9;
+}
+
+/* Sigorta kapsama oranı */
+
+.kapsama-alani {
+    min-width: 100px;
+    max-width: 160px;
+}
+
+.kapsama-yuzde {
+    display: block;
+    color: #0d9488;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Sigorta ilerleme çubuğu */
+
+.sigorta-cubugu {
+    width: 100%;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sigorta-ilerleme {
+    height: 100%;
+    background-color: #0d9488;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Sigorta ön izleme alanı */
+
+.sigorta-onizleme {
+    padding: 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.sigorta-onizleme-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.sigorta-onizleme-baslik span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.sigorta-onizleme-baslik strong {
+    color: #0d9488;
+    font-size: 18px;
+}
+
+#kapsama-ilerleme {
+    width: 0;
+    height: 100%;
+    background-color: #0d9488;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#sigorta-formu .input-group-text {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* Dört sütunlu istatistik kartları */
+
+.ozet-kartlari.dort-kart {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ozet-simge.turuncu {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* Kullanıcı tablosu */
+
+.kullanici-tablo-alani {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kullanici-tablo-simge {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f5f9;
+    color: #64748b;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.kullanici-tablo-alani span {
+    font-weight: 500;
+}
+
+/* Kullanıcı rolü etiketleri */
+
+.kullanici-rol-etiketi {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kullanici-rol-etiketi.yonetici {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+.kullanici-rol-etiketi.doktor {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+.kullanici-rol-etiketi.sekreter {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* Rol açıklaması */
+
+.rol-bilgi {
+    padding: 14px;
+    background-color: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    color: #2563eb;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive tasarım */
+
+@media (max-width: 1200px) {
+
+    .ozet-kartlari.dort-kart {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .ozet-kartlari.dort-kart {
+        grid-template-columns: 1fr;
+    }
+
+}

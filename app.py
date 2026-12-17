@@ -62,5 +62,19 @@ def yataklar():
 def laboratuvar():
     return render_template("laboratuvar.html")
 
+@app.route("/faturalar")
+def faturalar():
+    return render_template("faturalar.html")
+
+@app.route("/sigortalar")
+def sigortalar():
+    return render_template("sigortalar.html")
+
+@app.route("/kullanicilar")
+def kullanicilar():
+    return render_template("kullanicilar.html")
+
+
+
 if __name__ == "__main__":
     app.run(debug=True)
