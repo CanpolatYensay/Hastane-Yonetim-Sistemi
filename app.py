@@ -22,5 +22,25 @@ def hastalar():
     return render_template("hastalar.html")
 
 
+@app.route("/doktorlar")
+def doktorlar():
+    return render_template("doktorlar.html")
+
+
+@app.route("/klinikler")
+def klinikler():
+    return render_template("klinikler.html")
+
+
+@app.route("/uzmanliklar")
+def uzmanliklar():
+    return render_template("uzmanliklar.html")
+
+
+@app.route("/randevular")
+def randevular():
+    return render_template("randevular.html")
+
+
 if __name__ == "__main__":
-    app.run(debug=True) 
+    app.run(debug=True)

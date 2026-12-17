@@ -316,3 +316,37 @@
     }
 
 }
+
+/* Açılır seçim kutuları */
+
+.form-select {
+    padding: 11px 35px 11px 13px;
+    border-radius: 8px;
+    border-color: #cbd5e1;
+    font-size: 14px;
+    color: #334155;
+}
+
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.form-select:disabled {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+/* İki sütunlu özet kartları */
+
+.ozet-kartlari.iki-kart {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 576px) {
+
+    .ozet-kartlari.iki-kart {
+        grid-template-columns: 1fr;
+    }
+
+}
