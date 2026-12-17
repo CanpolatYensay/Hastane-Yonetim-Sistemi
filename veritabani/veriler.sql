@@ -212,3 +212,7 @@ FROM   Fatura;
 
 SELECT *
 FROM   Sigorta;
+
+
+
+
