@@ -71,19 +71,19 @@
 
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('ilaclar') }}" class="{{ 'aktif' if request.endpoint == 'ilaclar' else '' }}">
                 <i class="bi bi-capsule"></i> İlaçlar
             </a>
 
-            <a href="#">
-                <i class="bi bi-file-medical"></i> Reçeteler
+            <a href="{{ url_for('receteler') }}" class="{{ 'aktif' if request.endpoint == 'receteler' else '' }}">
+                <i class="bi bi-file-earmark-medical"></i> Reçeteler
             </a>
 
-            <a href="#">
-                <i class="bi bi-door-open"></i> Yatak Yönetimi
+            <a href="{{ url_for('yataklar') }}" class="{{ 'aktif' if request.endpoint == 'yataklar' else '' }}">
+                <i class="bi bi-hospital"></i> Yatak Yönetimi
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('laboratuvar') }}" class="{{ 'aktif' if request.endpoint == 'laboratuvar' else '' }}">
                 <i class="bi bi-clipboard2-pulse"></i> Laboratuvar
             </a>
 

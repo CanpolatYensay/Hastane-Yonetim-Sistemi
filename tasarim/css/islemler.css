@@ -399,3 +399,238 @@
     }
 
 }
+
+/* Kritik stok istatistik kartı */
+
+.ozet-simge.kirmizi {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Stok durum etiketleri */
+
+.stok-durum {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Yeterli stok */
+
+.stok-durum.yeterli {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+/* Düşük stok */
+
+.stok-durum.dusuk {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* Stok yok */
+
+.stok-durum.yok {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Reçete ilaç alanı */
+
+.recete-ilac-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.recete-ilac-baslik h6 {
+    margin: 0;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* İlaç sütun başlıkları */
+
+.recete-ilac-etiketleri {
+    display: grid;
+    grid-template-columns: 1fr 100px 42px;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Dinamik ilaç satırları */
+
+.recete-ilac-satiri {
+    display: grid;
+    grid-template-columns: 1fr 100px 42px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.recete-ilac-satiri .form-select,
+.recete-ilac-satiri .form-control {
+    min-width: 0;
+}
+
+.recete-ilac-satiri .ilac-kaldir {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+}
+
+/* Reçete özeti */
+
+.recete-ozet {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.recete-ozet>div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+}
+
+.recete-ozet span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.recete-ozet strong {
+    color: #0f172a;
+    font-size: 15px;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 576px) {
+
+    .recete-ilac-satiri,
+    .recete-ilac-etiketleri {
+        grid-template-columns: minmax(0, 1fr) 65px 36px;
+        gap: 6px;
+    }
+
+    .recete-ilac-satiri .ilac-kaldir {
+        width: 36px;
+        padding: 5px;
+    }
+
+    .recete-ilac-satiri .form-select,
+    .recete-ilac-satiri .form-control {
+        font-size: 12px;
+    }
+
+}
+
+/* Yatak doluluk kartı */
+
+.doluluk-karti {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.doluluk-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.doluluk-baslik h5 {
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.doluluk-baslik strong {
+    color: #2563eb;
+    font-size: 22px;
+}
+
+/* Doluluk ilerleme çubuğu */
+
+.doluluk-cubugu {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#doluluk-ilerleme {
+    width: 0;
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.doluluk-karti p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* Yatak durum etiketleri */
+
+.yatak-durum {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.yatak-durum.bos {
+    background-color: #ccfbf1;
+    color: #0d9488;
+}
+
+.yatak-durum.dolu {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Pasif işlem butonları */
+
+.islem-butonlari button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 576px) {
+
+    .doluluk-karti {
+        padding: 15px;
+    }
+
+    .doluluk-baslik h5 {
+        font-size: 14px;
+    }
+
+    .doluluk-baslik strong {
+        font-size: 18px;
+    }
+
+}

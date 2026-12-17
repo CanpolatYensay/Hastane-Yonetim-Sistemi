@@ -1,0 +1,321 @@
+{% extends "temel.html" %}
+
+{% block baslik %}
+Yatak Yönetimi | Hastane Yönetim Sistemi
+{% endblock %}
+
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/islemler.css') }}">
+{% endblock %}
+
+{% block icerik %}
+
+<!-- Sayfa başlığı -->
+
+<div class="sayfa-baslik">
+
+    <div>
+        <h2>Yatak Yönetimi</h2>
+        <p>Hastane yataklarını ve doluluk durumlarını yönetin.</p>
+    </div>
+
+    <button class="btn btn-primary" id="yeni-yatak">
+        <i class="bi bi-plus-lg"></i>
+        Yeni Yatak
+    </button>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="ozet-kartlari">
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mavi">
+            <i class="bi bi-hospital"></i>
+        </div>
+
+        <div>
+            <p>Toplam Yatak</p>
+            <h3 id="toplam-yatak">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge yesil">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+            <p>Boş Yatak</p>
+            <h3 id="bos-yatak">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge kirmizi">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div>
+            <p>Dolu Yatak</p>
+            <h3 id="dolu-yatak">0</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Doluluk oranı -->
+
+<div class="doluluk-karti">
+
+    <div class="doluluk-baslik">
+
+        <h5>Hastane Doluluk Oranı</h5>
+
+        <strong id="doluluk-orani">%0</strong>
+
+    </div>
+
+    <div class="doluluk-cubugu" id="doluluk-cubugu" role="progressbar" aria-label="Hastane doluluk oranı"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+
+        <div id="doluluk-ilerleme"></div>
+
+    </div>
+
+    <p id="doluluk-bilgisi"></p>
+
+</div>
+
+<!-- Yatak listesi -->
+
+<div class="islem-karti">
+
+    <div class="islem-kart-baslik">
+
+        <div>
+            <h5>Yatak Listesi</h5>
+            <p>Sistemde kayıtlı hastane yatakları</p>
+        </div>
+
+    </div>
+
+    <!-- Arama ve filtreleme -->
+
+    <div class="filtre-alani">
+
+        <div class="arama-alani">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search" id="yatak-arama" placeholder="Yatak veya klinik ara..." aria-label="Yatak ara">
+
+        </div>
+
+        <select class="form-select" id="klinik-filtre" aria-label="Klinik filtresi">
+
+            <option value="">Tüm klinikler</option>
+
+        </select>
+
+        <select class="form-select" id="durum-filtre" aria-label="Durum filtresi">
+
+            <option value="">Tüm durumlar</option>
+            <option value="Boş">Boş</option>
+            <option value="Dolu">Dolu</option>
+
+        </select>
+
+        <button type="button" class="btn btn-outline-secondary" id="filtre-temizle">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Temizle
+
+        </button>
+
+    </div>
+
+    <!-- Yatak tablosu -->
+
+    <div class="table-responsive">
+
+        <table class="table align-middle islem-tablosu">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Yatak No</th>
+                    <th>Klinik</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody id="yatak-tablosu"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="tablo-alt-bilgi" id="kayit-bilgisi"></div>
+
+</div>
+
+<!-- Yatak ekleme ve düzenleme penceresi -->
+
+<div class="modal fade" id="yatakModal" tabindex="-1" aria-labelledby="modal-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modal-baslik">
+                    Yeni Yatak
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <form id="yatak-formu">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="yatak-id">
+
+                    <div class="mb-3">
+
+                        <label for="yatak-no" class="form-label">
+                            Yatak Numarası
+                        </label>
+
+                        <input type="text" class="form-control" id="yatak-no" readonly>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="yatak-klinik" class="form-label">
+                            Klinik
+                        </label>
+
+                        <select class="form-select" id="yatak-klinik" required>
+
+                            <option value="">
+                                Klinik seçiniz
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="yatak-durum" class="form-label">
+                            Yatak Durumu
+                        </label>
+
+                        <select class="form-select" id="yatak-durum" required>
+
+                            <option value="Boş">Boş</option>
+                            <option value="Dolu">Dolu</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="alert alert-danger d-none" id="form-hatasi" role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="kaydet-dugmesi">
+
+                        <i class="bi bi-check-lg"></i>
+                        Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Yatak silme penceresi -->
+
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="sil-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="sil-baslik">
+                    Yatağı Sil
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="sil-mesaji"></p>
+
+                <p class="text-danger">
+                    Bu işlem yatak kaydını kaldıracaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+
+                <button type="button" class="btn btn-danger" id="sil-onay">
+
+                    <i class="bi bi-trash"></i>
+                    Yatağı Sil
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="{{ url_for('static', filename='js/yataklar.js') }}"></script>
+
+{% endblock %}

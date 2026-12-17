@@ -1,0 +1,300 @@
+{% extends "temel.html" %}
+
+{% block baslik %}
+Laboratuvar Yönetimi | Hastane Yönetim Sistemi
+{% endblock %}
+
+{% block ek_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/islemler.css') }}">
+{% endblock %}
+
+{% block icerik %}
+
+<!-- Sayfa başlığı -->
+
+<div class="sayfa-baslik">
+
+    <div>
+        <h2>Laboratuvar Yönetimi</h2>
+        <p>Hasta laboratuvar testlerini ve sonuçlarını yönetin.</p>
+    </div>
+
+    <button class="btn btn-primary" id="yeni-test">
+        <i class="bi bi-plus-lg"></i>
+        Yeni Test Sonucu
+    </button>
+
+</div>
+
+<!-- İstatistik kartları -->
+
+<div class="ozet-kartlari">
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mavi">
+            <i class="bi bi-clipboard2-pulse"></i>
+        </div>
+
+        <div>
+            <p>Toplam Test</p>
+            <h3 id="toplam-test">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge yesil">
+            <i class="bi bi-calendar-check"></i>
+        </div>
+
+        <div>
+            <p>Bugünkü Testler</p>
+            <h3 id="bugunku-test">0</h3>
+        </div>
+
+    </div>
+
+    <div class="ozet-karti">
+
+        <div class="ozet-simge mor">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+            <p>Test Yapılan Hasta</p>
+            <h3 id="test-yapilan-hasta">0</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Laboratuvar sonuçları -->
+
+<div class="islem-karti">
+
+    <div class="islem-kart-baslik">
+
+        <div>
+            <h5>Laboratuvar Sonuçları</h5>
+            <p>Sistemde kayıtlı laboratuvar testleri</p>
+        </div>
+
+    </div>
+
+    <!-- Arama ve filtreleme -->
+
+    <div class="filtre-alani">
+
+        <div class="arama-alani">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search" id="test-arama" placeholder="Hasta veya test adı ara..." aria-label="Test ara">
+
+        </div>
+
+        <input type="date" class="form-control" id="tarih-filtre" aria-label="Tarih filtresi">
+
+        <select class="form-select" id="test-filtre" aria-label="Test türü filtresi">
+
+            <option value="">Tüm testler</option>
+
+        </select>
+
+        <button type="button" class="btn btn-outline-secondary" id="filtre-temizle">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Temizle
+
+        </button>
+
+    </div>
+
+    <!-- Laboratuvar tablosu -->
+
+    <div class="table-responsive">
+
+        <table class="table align-middle islem-tablosu">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hasta</th>
+                    <th>Test Adı</th>
+                    <th>Sonuç</th>
+                    <th>Tarih</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody id="test-tablosu"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="tablo-alt-bilgi" id="kayit-bilgisi"></div>
+
+</div>
+
+<!-- Test ekleme ve düzenleme penceresi -->
+
+<div class="modal fade" id="testModal" tabindex="-1" aria-labelledby="modal-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modal-baslik">
+                    Yeni Test Sonucu
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <form id="test-formu">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="test-id">
+
+                    <div class="mb-3">
+
+                        <label for="test-hasta" class="form-label">
+                            Hasta
+                        </label>
+
+                        <select class="form-select" id="test-hasta" required>
+
+                            <option value="">
+                                Hasta seçiniz
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="test-adi" class="form-label">
+                            Test Adı
+                        </label>
+
+                        <input type="text" class="form-control" id="test-adi" placeholder="Test adını giriniz"
+                            maxlength="100" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="test-sonuc" class="form-label">
+                            Test Sonucu
+                        </label>
+
+                        <textarea class="form-control" id="test-sonuc" placeholder="Test sonucunu giriniz..." rows="3"
+                            maxlength="200" required></textarea>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="test-tarih" class="form-label">
+                            Test Tarihi
+                        </label>
+
+                        <input type="date" class="form-control" id="test-tarih" required>
+
+                    </div>
+
+                    <div class="alert alert-danger d-none" id="form-hatasi" role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="kaydet-dugmesi">
+
+                        <i class="bi bi-check-lg"></i>
+                        Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Test silme penceresi -->
+
+<div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="sil-baslik" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="sil-baslik">
+                    Test Sonucunu Sil
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="sil-mesaji"></p>
+
+                <p class="text-danger">
+                    Bu işlem laboratuvar sonucunu kaldıracaktır.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+
+                <button type="button" class="btn btn-danger" id="sil-onay">
+
+                    <i class="bi bi-trash"></i>
+                    Testi Sil
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block ek_js %}
+
+<script src="{{ url_for('static', filename='js/laboratuvar.js') }}"></script>
+
+{% endblock %}
